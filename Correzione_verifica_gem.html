@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correzione Verifica: Limiti e Continuità</title>
+    
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #5D8AA8; /* Blu Aviazione tenue */
+            --secondary-color: #F0F4F8; /* Grigio/Blu molto chiaro per sfondi */
+            --accent-color: #E6AA68; /* Un ocra tenue per evidenziare */
+            --text-color: #333333;
+            --box-bg: #FFFFFF;
+            --error-box: #FFF0F0;
+            --error-border: #FFCDD2;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--box-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 300;
+        }
+
+        /* Tabs Styling */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .tab-button {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 0 5px;
+            border-radius: 25px;
+        }
+
+        .tab-button.active, .tab-button:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Exercise Styling */
+        .exercise-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .exercise-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .exercise-text {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            background: white;
+            padding: 10px;
+            border-left: 4px solid var(--accent-color);
+            border-radius: 4px;
+        }
+
+        /* Accordion/Details Styling */
+        details {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        summary {
+            cursor: pointer;
+            padding: 10px 0;
+            color: var(--primary-color);
+            font-weight: 500;
+            outline: none;
+            list-style: none; /* Rimuove il triangolo default */
+            display: flex;
+            align-items: center;
+        }
+
+        summary::after {
+            content: "+ Mostra Soluzione e Spiegazione";
+            margin-left: 5px;
+        }
+
+        details[open] summary::after {
+            content: "- Nascondi Soluzione";
+        }
+
+        details[open] summary {
+            border-bottom: 1px solid #eee;
+            margin-bottom: 15px;
+        }
+
+        .solution-content {
+            padding: 10px;
+            background-color: white;
+        }
+
+        .step-label {
+            font-weight: bold;
+            color: #444;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .common-error {
+            background-color: var(--error-box);
+            border-left: 4px solid var(--error-border);
+            padding: 10px;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #c62828;
+        }
+
+        .img-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .quote {
+            text-align: center;
+            font-style: italic;
+            color: #888;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Correzione Verifica di Matematica</h1>
+        <h2>Calcolo dei Limiti e Continuità</h2>
+        <p>Seleziona la tua fila per visualizzare le correzioni guidate.</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab('filaA')">Fila A</button>
+        <button class="tab-button" onclick="openTab('filaB')">Fila B</button>
+    </div>
+
+    <div id="filaA" class="tab-content active">
+        
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1a: Limite forma 0/0</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow2}\frac{x^{2}-4}{x^{2}+x-6} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Sostituendo $x=2$, otteniamo $\frac{4-4}{4+2-6} = \frac{0}{0}$. È una forma indeterminata.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Scomponiamo il numeratore (differenza di quadrati):
+                    $$ x^2 - 4 = (x-2)(x+2) $$
+                    2. Scomponiamo il denominatore (trinomio notevole con somma 1 e prodotto -6):
+                    $$ x^2+x-6 = (x-2)(x+3) $$
+                    3. Riscriviamo il limite e semplifichiamo il termine $(x-2)$:
+                    $$ \lim_{x\rightarrow2}\frac{(x-2)(x+2)}{(x-2)(x+3)} = \lim_{x\rightarrow2}\frac{x+2}{x+3} $$
+                    4. Sostituiamo nuovamente $x=2$:
+                    $$ \frac{2+2}{2+3} = \frac{4}{5} $$
+                    
+                    <div class="common-error">
+                        <strong>Errore comune:</strong> Sbagliare i segni nella scomposizione del trinomio notevole o dimenticare di scrivere "lim" finché non si sostituisce il numero.
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1b: Limite con radici</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow+\infty}(\sqrt{2x+2}-\sqrt{2x}) $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Sostituendo otteniamo $+\infty - \infty$. Si risolve razionalizzando.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Moltiplichiamo per $(\sqrt{2x+2}+\sqrt{2x})$ sopra e sotto:
+                    $$ \lim_{x\rightarrow+\infty}\frac{(\sqrt{2x+2}-\sqrt{2x})(\sqrt{2x+2}+\sqrt{2x})}{\sqrt{2x+2}+\sqrt{2x}} $$
+                    2. Al numeratore applichiamo $(A-B)(A+B) = A^2 - B^2$:
+                    $$ \lim_{x\rightarrow+\infty}\frac{(2x+2)-(2x)}{\sqrt{2x+2}+\sqrt{2x}} = \lim_{x\rightarrow+\infty}\frac{2}{\sqrt{2x+2}+\sqrt{2x}} $$
+                    3. Valutiamo il limite:
+                    $$ \frac{2}{+\infty + \infty} = \frac{2}{+\infty} = 0 $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1c: Limite goniometrico</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow0}\frac{\cos 2x-1}{x^{2}} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Forma $0/0$. Ricorda il limite notevole $\lim_{t\to0} \frac{1-\cos t}{t^2} = \frac{1}{2}$.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Raccogliamo un segno meno per avere la forma standard:
+                    $$ \lim_{x\rightarrow0} -\frac{1-\cos 2x}{x^2} $$
+                    2. Moltiplichiamo e dividiamo per $4$ (che è $2^2$) per avere lo stesso argomento al denominatore:
+                    $$ \lim_{x\rightarrow0} -4 \cdot \frac{1-\cos 2x}{(2x)^2} $$
+                    3. Applichiamo il limite notevole (la frazione tende a $1/2$):
+                    $$ -4 \cdot \frac{1}{2} = -2 $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1d: Limite all'infinito di rapporto</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow+\infty}\frac{2x^{3}+2x}{4x^{3}+1} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Forma $\infty/\infty$. Contano solo i termini di grado massimo.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Isoliamo i termini dominanti ($x^3$):
+                    $$ \lim_{x\rightarrow+\infty}\frac{2x^{3}}{4x^{3}} $$
+                    2. Semplifichiamo $x^3$:
+                    $$ \frac{2}{4} = \frac{1}{2} $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 2: Continuità parametrica</div>
+            <div class="exercise-text">
+                Determina $k$ per cui $f(x)$ è continua in tutto $\mathbb{R}$:
+                $$ f(x)=\begin{cases}\frac{\sin kx}{x} & \text{se } x<0 \\ x^{2}-4k+1 & \text{se } x\ge0\end{cases} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Teoria:</span>
+                    Una funzione è continua in $x=0$ se: $\lim_{x\to 0^-} f(x) = \lim_{x\to 0^+} f(x) = f(0)$.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. **Limite sinistro ($x<0$):**
+                    $$ \lim_{x\to 0^-} \frac{\sin kx}{x} $$
+                    Usiamo il limite notevole $\frac{\sin t}{t} \to 1$. Moltiplichiamo/dividiamo per $k$:
+                    $$ \lim_{x\to 0^-} k \cdot \frac{\sin kx}{kx} = k \cdot 1 = k $$
+                    
+                    2. **Limite destro e valore funzione ($x \ge 0$):**
+                    $$ f(0) = 0^2 - 4k + 1 = 1 - 4k $$
+                    
+                    3. **Uguaglianza:**
+                    $$ k = 1 - 4k $$
+                    $$ 5k = 1 \Rightarrow k = \frac{1}{5} $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 4: Studio di funzione</div>
+            <div class="exercise-text">
+                Disegna il grafico probabile di: $$ y=\frac{x^{2}+1}{x-1} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Punti chiave per il grafico:</span>
+                    <ul>
+                        <li><strong>Dominio:</strong> $x-1 \neq 0 \Rightarrow x \neq 1$.</li>
+                        <li><strong>Intersezioni:</strong>
+                            <ul>
+                                <li>Asse Y: $x=0 \Rightarrow y=-1$. Punto $(0, -1)$.</li>
+                                <li>Asse X: $x^2+1=0$ impossibile. Nessuna intersezione.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Segno:</strong> Numeratore $x^2+1$ sempre positivo. Denominatore $x-1 > 0$ per $x>1$. Funzione positiva per $x>1$.</li>
+                        <li><strong>Asintoti:</strong>
+                            <ul>
+                                <li>Verticale: $\lim_{x\to 1} f(x) = \infty$. $x=1$ è A.V.</li>
+                                <li>Obliquo: Grado Num > Grado Den di 1. Divisione polinomiale: $(x^2+1) : (x-1) = x+1$ con resto 2. Asintoto obliquo: $y = x+1$.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <div class="common-error">
+                        <strong>Consiglio:</strong> Traccia subito gli asintoti (la retta verticale $x=1$ e la retta obliqua $y=x+1$) e segna il punto $(0,-1)$. La funzione "si adagia" sugli asintoti.
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 5: Lettura Grafico</div>
+            <div class="exercise-text">
+                Dal grafico in figura, specifica: Dominio, Immagine, Intersezioni, Asintoti.
+            </div>
+            <div class="img-container">
+                <img src="verifica_Es5.jpg" alt="Grafico della funzione">
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Soluzione (guardando l'immagine):</span>
+                    <ul>
+                        <li><strong>Dominio:</strong> Guardiamo dove la curva si spezza. Ci sono linee verticali tratteggiate in $x=-3$ e $x=3$.
+                            <br> $D: \mathbb{R} \setminus \{-3, 3\}$
+                        </li>
+                        <li><strong>Intersezioni assi:</strong> La curva passa per l'origine.
+                            <br> Punto $O(0,0)$.
+                        </li>
+                        <li><strong>Asintoti Verticali:</strong>
+                            <br>Le rette verticali tratteggiate a cui la funzione si avvicina sono $x = -3$ e $x = 3$.
+                        </li>
+                        <li><strong>Asintoto Obliquo:</strong>
+                            <br>Osserviamo la retta obliqua tratteggiata. Essa passa per l'origine $(0,0)$ e interseca chiaramente la griglia nel punto $(2,2)$.
+                            <br>Poiché passa per $(0,0)$ e $(2,2)$, la sua equazione è $y=x$.
+                        </li>
+                        <li><strong>Insieme Immagine:</strong>
+                            <br>Osservando il grafico, si nota chiaramente che la funzione assume tutti i valori reali. I rami tendono a $+\infty$ e $-\infty$ e non ci sono "buchi" di valori y esclusi nei tratti centrali.
+                            <br> $Im: \mathbb{R}$
+                        </li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+    <div id="filaB" class="tab-content">
+        
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1a: Limite forma 0/0</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow3}\frac{x^{2}-9}{x^{2}-x-6} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Sostituendo $x=3$, otteniamo $0/0$.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Numeratore: differenza quadrati $x^2-9 = (x-3)(x+3)$.
+                    2. Denominatore: trinomio notevole (somma $-1$, prodotto $-6$) $\Rightarrow (x-3)(x+2)$.
+                    3. Semplificazione:
+                    $$ \lim_{x\rightarrow3}\frac{(x-3)(x+3)}{(x-3)(x+2)} = \lim_{x\rightarrow3}\frac{x+3}{x+2} $$
+                    4. Calcolo:
+                    $$ \frac{3+3}{3+2} = \frac{6}{5} $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1b: Limite con radici</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow+\infty}(\sqrt{3x+2}-\sqrt{3x}) $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Forma $\infty - \infty$. Razionalizziamo.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Moltiplichiamo sopra e sotto per il coniugato $(\sqrt{3x+2}+\sqrt{3x})$:
+                    $$ \lim \frac{3x+2 - 3x}{\sqrt{3x+2}+\sqrt{3x}} = \lim \frac{2}{\sqrt{3x+2}+\sqrt{3x}} $$
+                    2. Al denominatore abbiamo $+\infty + \infty = +\infty$.
+                    $$ \frac{2}{+\infty} = 0 $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1c: Limite goniometrico</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow0}\frac{\cos 3x-1}{x^{2}} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Analisi:</span>
+                    Simile alla Fila A, ma con argomento $3x$. Usiamo il limite notevole $\frac{1-\cos t}{t^2} \to 1/2$.
+                    
+                    <span class="step-label">Passaggi:</span>
+                    1. Raccogliamo il meno: $-\frac{1-\cos 3x}{x^2}$.
+                    2. Moltiplichiamo/dividiamo per $9$ (ossia $3^2$) per sistemare l'argomento al denominatore:
+                    $$ -9 \cdot \frac{1-\cos 3x}{(3x)^2} $$
+                    3. Concludiamo:
+                    $$ -9 \cdot \frac{1}{2} = -\frac{9}{2} = -4.5 $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 1d: Limite all'infinito</div>
+            <div class="exercise-text">
+                $$ \lim_{x\rightarrow+\infty}\frac{2x^{3}+3x}{6x^{3}+2} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Passaggi:</span>
+                    Consideriamo solo i termini di grado massimo ($x^3$):
+                    $$ \lim_{x\rightarrow+\infty}\frac{2x^{3}}{6x^{3}} = \frac{2}{6} = \frac{1}{3} $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 2: Continuità parametrica</div>
+            <div class="exercise-text">
+                Determina $k$ per continuità in tutto $\mathbb{R}$:
+                $$ f(x)=\begin{cases}\frac{\sin kx}{x} & \text{se } x<0 \\ x^{3}-3k+1 & \text{se } x\ge0\end{cases} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <span class="step-label">Passaggi:</span>
+                    1. **Limite sinistro:** $\lim_{x\to 0^-} \frac{\sin kx}{x} = k$ (limite notevole).
+                    2. **Limite destro/Valore:** $f(0) = 0 - 3k + 1 = 1 - 3k$.
+                    3. **Equazione:**
+                    $$ k = 1 - 3k $$
+                    $$ 4k = 1 \Rightarrow k = \frac{1}{4} $$
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 4: Studio di funzione</div>
+            <div class="exercise-text">
+                Disegna il grafico probabile di: $$ y=\frac{x^{2}+1}{x-1} $$
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <p><em>(Stesso esercizio della Fila A)</em></p>
+                    <span class="step-label">Riepilogo:</span>
+                    <ul>
+                        <li><strong>A.V.:</strong> $x=1$</li>
+                        <li><strong>A.O.:</strong> $y=x+1$</li>
+                        <li><strong>Intersezione Y:</strong> $(0, -1)$</li>
+                        <li><strong>Comportamento:</strong> La funzione sta nel "canale" formato dagli asintoti, passando per $(0,-1)$.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+        <div class="exercise-card">
+            <div class="exercise-title">Esercizio 5: Lettura Grafico</div>
+            <div class="exercise-text">
+                Dal grafico in figura, specifica: Dominio, Immagine, Intersezioni, Asintoti.
+            </div>
+            <div class="img-container">
+                <img src="verifica_Es5.jpg" alt="Grafico della funzione">
+            </div>
+            <details>
+                <summary></summary>
+                <div class="solution-content">
+                    <p><em>(Stesso grafico della Fila A)</em></p>
+                    <ul>
+                        <li><strong>Dominio:</strong> $\mathbb{R} \setminus \{-3, 3\}$</li>
+                        <li><strong>Asintoti Verticali:</strong> $x=-3, x=3$</li>
+                        <li><strong>Asintoto Obliquo:</strong> $y=x$ (passa per $(0,0)$ e $(2,2)$)</li>
+                        <li><strong>Intersezione:</strong> $O(0,0)$</li>
+                        <li><strong>Insieme Immagine:</strong> Tutto $\mathbb{R}$.</li>
+                    </ul>
+                </div>
+            </details>
+        </div>
+
+    </div>
+
+    <div class="quote">
+        "Tutti i grandi sono stati bambini una volta. Ma pochi di essi se ne ricordano." <br> - Antoine de Saint-Exupéry
+    </div>
+
+</div>
+
+<script>
+    function openTab(filaName) {
+        var i;
+        var x = document.getElementsByClassName("tab-content");
+        var tabButtons = document.getElementsByClassName("tab-button");
+        
+        for (i = 0; i < x.length; i++) {
+            x[i].classList.remove("active");
+        }
+        for (i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove("active");
+        }
+        
+        document.getElementById(filaName).classList.add("active");
+        event.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
